@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Carta para ti 💌</title>
+<style>
+  :root {
+    --bg1: #ffd1dc;
+    --bg2: #fff0f5;
+    --text: #4a2c2a;
+  }
+
+  /*  que haces revisando el codigo mamacita */
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: start;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--bg1), var(--bg2));
+    font-family: Georgia, 'Times New Roman', serif;
+    color: var(--text);
+    padding: 40px 16px;
+    box-sizing: border-box;
+    overflow-x: hidden;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 900px;
+    background: rgba(255,255,255,0.6);
+    border-radius: 18px;
+    padding: 24px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+    backdrop-filter: blur(4px);
+    box-sizing: border-box;
+    text-align: center;
+    position: relative;
+  }
+
+  /* Contenedor que fuerza formato horizontal (paisaje) */
+  .photo-wrapper {
+    width: 90%;
+    max-width: 880px;
+    margin: 0 auto 18px auto;
+    aspect-ratio: 16 / 9;           /* <- fuerza relación horizontal */
+    overflow: hidden;
+    border-radius: 14px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.18);
+    background: linear-gradient(180deg, rgba(255,255,255,0.1), rgba(0,0,0,0.02));
+  }
+
+  /* La imagen ocupa todo el área y se recorta si hace falta (horizontal) */
+  .photo-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;              /* <- mantiene formato horizontal llenando el contenedor */
+    display: block;
+    transform-origin: center;
+  }
+
+  h1 {
+    margin: 6px 0 12px;
+    font-size: 1.9rem;
+    animation: fadeIn 1.6s ease;
+  }
+
+  p {
+    font-size: 1.05rem;
+    line-height: 1.6;
+    margin: 10px auto;
+    width: 88%;
+    max-width: 760px;
+    color: var(--text);
+    animation: fadeIn 2.2s ease;
+  }
+
+  .heart {
+    font-size: 1.6rem;
+    color: #e84b7b;
+    margin-top: 10px;
+    animation: beat 1s infinite;
+  }
+
+  @keyframes beat {
+    0%,100% { transform: scale(1); }
+    50% { transform: scale(1.25); }
+  }
+  @keyframes fadeIn { from{opacity:0; transform: translateY(6px);} to{opacity:1; transform:none;} }
+
+  /* Corazones flotantes */
+  .floating-heart {
+    position: fixed;
+    bottom: -10px;
+    font-size: 20px;
+    color: rgba(255, 0, 100, 0.7);
+    animation: floatUp linear infinite;
+    pointer-events: none;
+  }
+  @keyframes floatUp {
+    0% { transform: translateY(0) scale(1); opacity: 1; }
+    100% { transform: translateY(-100vh) scale(1.4); opacity: 0; }
+  }
+
+  /* Ajustes para pantallas pequeñas */
+  @media (max-width: 420px) {
+    .card { padding: 18px; }
+    h1 { font-size: 1.4rem; }
+    p { width: 94%; font-size: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="card">
+    <!-- Contenedor horizontal: reemplaza foto.jpg por tu imagen -->
+    <div class="photo-wrapper">
+      <img src="Nosotros.jpg" alt="Nosotros">
+    </div>
+
+    <h1>💜Amor eres mi luna💜</h1>
+
+    <p>
+   Hace mucho la conocí y nunca espere ser parte de su vida, hoy en dia no paro de pensar  en ella "mi luna"  y te quiero contar quien me hace sonreír por las mañanas y suspirar por las noches.
+dices que platicas con ella al llegar el anochecer pero para mi eres la luna, esa luz que ilumina mi vida en dias obscuros, con tus ojos tan cafés y profundos que cautivaron mi atención y seducieron mi alma. 
+llegaste a tener lo bonito que puedo dar y hoy te cuento, solo para ti mi querida que mi corazón solo desborda amor por tu alma, que mis labios solo besan de tu cuerpo y en mis pensamientos solo tu has de vivir. 
+mis sueños y anhelos son incompletos sin ti a mi lado, no solo como novia, mas como esa acompañante nocturna que los dias mas lindos, deja ver su lado cálido
+      Esta carta es un pedacito de mi corazón guardado aquí,  
+      para recordarte lo mucho que te amo y lo especial que eres para mí.
+    </p>
+
+    <p>Con amor,<br><strong>tu admirador secreto💜</strong></p>
+    <div class="heart">💜</div>
+
+    <!-- Música de fondo (coloca musica.mp3 en la misma carpeta) -->
+    <audio autoplay loop>
+      <source src="Zoé Labios Rotos .mp3" type="audio/mpeg" />
+      Tu navegador no soporta audio.
+    </audio>
+  </div>
+
+  <!-- Script de corazones flotando -->
+  <script>
+    function crearCorazon() {
+      const heart = document.createElement('div');
+      heart.className = 'floating-heart';
+      heart.textContent = '💜';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.fontSize = (14 + Math.random() * 26) + 'px';
+      heart.style.animationDuration = (4 + Math.random() * 4) + 's';
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 9000);
+    }
+    setInterval(crearCorazon, 480);
+
+    /* Opcional: si la imagen tiene orientación EXIF que aparece rotada en algunos navegadores,
+       la solución más robusta es corregir la orientación al guardar la foto (en el celular).
+       Este script NO modifica EXIF; el contenedor horizontal con object-fit:cover
+       asegura que la vista siempre tenga formato paisaje (recortando vertical si hace falta). */
+  </script>
+ 
+  <audio id="musica" loop>
+  <source src="Zoé Labios Rotos .mp3" type="audio/mpeg">
+</audio>
+
+<button id="reproducir-btn" onclick="document.getElementById('musica').play()">💗 Reproducir música</button>
+</body>
+</html>
+
